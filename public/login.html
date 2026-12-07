@@ -1,0 +1,462 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Afriland First Bank — Select Your Country</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+         :root {
+            --afb-red: #E30613;
+            --afb-red-dark: #B5040E;
+            --afb-red-light: #FFF1F2;
+            --afb-red-border: #EF233C;
+            --afb-navy: #14213D;
+            --afb-slate: #374151;
+            --afb-muted: #9CA3AF;
+            --afb-border: #D1D5DB;
+            --afb-bg: #F4F5F7;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        html,
+        body {
+            min-height: 100vh;
+            font-family: 'Inter', sans-serif;
+            background: var(--afb-bg);
+            color: var(--afb-navy);
+            overflow-x: hidden;
+        }
+        
+        body {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: clamp(12px, 3vw, 24px);
+        }
+        
+        .screen {
+            width: 100%;
+            max-width: 440px;
+            background: #FFFFFF;
+            border-radius: 24px;
+            padding: clamp(20px, 5vw, 28px);
+            box-shadow: 0 18px 45px rgba(20, 33, 61, 0.08);
+            display: flex;
+            flex-direction: column;
+        }
+        /* Top Bar */
+        
+        .top-bar {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            margin-bottom: 24px;
+        }
+        
+        .back-btn {
+            background: none;
+            border: none;
+            font-size: 26px;
+            line-height: 1;
+            color: var(--afb-navy);
+            cursor: pointer;
+            padding: 4px 6px 4px 0;
+            transition: transform 0.15s ease, color 0.15s ease;
+        }
+        
+        .back-btn:hover {
+            color: var(--afb-red);
+            transform: translateX(-2px);
+        }
+        
+        .page-title {
+            font-size: clamp(20px, 5vw, 23px);
+            font-weight: 700;
+            color: var(--afb-navy);
+            letter-spacing: -0.3px;
+        }
+        /* Country Selector */
+        
+        .country-wrapper {
+            position: relative;
+            margin-bottom: 26px;
+        }
+        
+        .country-box {
+            width: 100%;
+            background: #FFFFFF;
+            border: 1.5px solid var(--afb-border);
+            border-radius: 14px;
+            padding: 12px 16px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            cursor: pointer;
+            transition: border-color 0.2s ease, box-shadow 0.2s ease;
+        }
+        
+        .country-box:hover,
+        .country-box.open {
+            border-color: var(--afb-red);
+            box-shadow: 0 0 0 3px rgba(227, 6, 19, 0.08);
+        }
+        
+        .country-left {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
+        
+        .flag-svg {
+            width: 46px;
+            height: 30px;
+            border-radius: 4px;
+            overflow: hidden;
+            box-shadow: 0 1px 4px rgba(0, 0, 0, 0.15);
+            flex-shrink: 0;
+        }
+        
+        .country-name {
+            font-size: 18px;
+            font-weight: 500;
+            color: var(--afb-navy);
+        }
+        
+        .chevron {
+            font-size: 20px;
+            color: var(--afb-navy);
+            transition: transform 0.2s ease;
+        }
+        
+        .country-box.open .chevron {
+            transform: rotate(180deg);
+        }
+        
+        .country-dropdown {
+            display: none;
+            position: absolute;
+            top: calc(100% + 6px);
+            left: 0;
+            right: 0;
+            background: #FFFFFF;
+            border: 1.5px solid var(--afb-border);
+            border-radius: 14px;
+            box-shadow: 0 12px 28px rgba(0, 0, 0, 0.12);
+            z-index: 20;
+            overflow: hidden;
+        }
+        
+        .country-dropdown.show {
+            display: block;
+        }
+        
+        .country-option {
+            padding: 12px 16px;
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            cursor: pointer;
+            font-size: 16px;
+            font-weight: 500;
+            color: var(--afb-navy);
+            transition: background-color 0.15s ease;
+        }
+        
+        .country-option:hover {
+            background: var(--afb-red-light);
+        }
+        /* Section Label */
+        
+        .section-title {
+            font-size: clamp(19px, 4.8vw, 22px);
+            font-weight: 700;
+            color: var(--afb-navy);
+            margin-bottom: 16px;
+            letter-spacing: -0.2px;
+        }
+        /* Service Options */
+        
+        .service-list {
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+            margin-bottom: 32px;
+        }
+        
+        .service-card {
+            width: 100%;
+            border-radius: 16px;
+            padding: 16px 18px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            cursor: pointer;
+            border: 1.5px solid var(--afb-border);
+            background: #FFFFFF;
+            transition: all 0.2s ease;
+            user-select: none;
+        }
+        
+        .service-card.selected {
+            background: var(--afb-red-light);
+            border: 2px solid var(--afb-red);
+            box-shadow: 0 6px 18px rgba(227, 6, 19, 0.08);
+        }
+        
+        .service-left {
+            display: flex;
+            align-items: center;
+            gap: 18px;
+        }
+        
+        .service-icon {
+            width: 44px;
+            height: 44px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            overflow: hidden;
+            border-radius: 10px;
+        }
+        
+        .service-icon img {
+            width: 42px;
+            height: 42px;
+            object-fit: contain;
+            border-radius: 8px;
+        }
+        
+        .service-name {
+            font-size: clamp(17px, 4.3vw, 20px);
+            font-weight: 600;
+            color: var(--afb-navy);
+        }
+        
+        .check-badge {
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            background: var(--afb-red);
+            color: #FFFFFF;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            font-size: 16px;
+            font-weight: 700;
+            flex-shrink: 0;
+        }
+        
+        .service-card.selected .check-badge {
+            display: flex;
+        }
+        /* Continue Button */
+        
+        .continue-btn {
+            width: 100%;
+            padding: 16px;
+            background: var(--afb-red);
+            color: #FFFFFF;
+            border: none;
+            border-radius: 14px;
+            font-size: 19px;
+            font-weight: 700;
+            cursor: pointer;
+            box-shadow: 0 8px 20px rgba(227, 6, 19, 0.25);
+            transition: background-color 0.15s ease, transform 0.15s ease, box-shadow 0.15s ease;
+        }
+        
+        .continue-btn:hover {
+            background: var(--afb-red-dark);
+            transform: translateY(-1px);
+            box-shadow: 0 10px 24px rgba(227, 6, 19, 0.34);
+        }
+        
+        .continue-btn:active {
+            transform: translateY(0);
+        }
+    </style>
+</head>
+
+<body>
+    <main class="screen">
+        <!-- Header -->
+        <div class="top-bar">
+            <button class="back-btn" id="backBtn" aria-label="Go back">←</button>
+            <h1 class="page-title">Select your country</h1>
+        </div>
+
+        <!-- Country Dropdown -->
+        <div class="country-wrapper">
+            <div class="country-box" id="countryBox" role="button" tabindex="0" aria-expanded="false">
+                <div class="country-left">
+                    <!-- Cameroon Flag SVG -->
+                    <svg class="flag-svg" id="countryFlag" viewBox="0 0 300 200" xmlns="http://www.w3.org/2000/svg">
+                        <rect x="0" y="0" width="100" height="200" fill="#007A5E" />
+                        <rect x="100" y="0" width="100" height="200" fill="#CE1126" />
+                        <rect x="200" y="0" width="100" height="200" fill="#FCD116" />
+                        <polygon points="150,72 157.5,95 181.5,95 162,109 169.5,132 150,118 130.5,132 138,109 118.5,95 142.5,95" fill="#FCD116" />
+                    </svg>
+                    <span class="country-name" id="selectedCountry">Cameroon</span>
+                </div>
+                <span class="chevron">⌄</span>
+            </div>
+
+            <div class="country-dropdown" id="countryDropdown">
+                <div class="country-option" data-country="Cameroon">
+                    <svg class="flag-svg" viewBox="0 0 300 200" xmlns="http://www.w3.org/2000/svg">
+                        <rect x="0" y="0" width="100" height="200" fill="#007A5E" />
+                        <rect x="100" y="0" width="100" height="200" fill="#CE1126" />
+                        <rect x="200" y="0" width="100" height="200" fill="#FCD116" />
+                        <polygon points="150,72 157.5,95 181.5,95 162,109 169.5,132 150,118 130.5,132 138,109 118.5,95 142.5,95" fill="#FCD116" />
+                    </svg>
+                    <span>Cameroon</span>
+                </div>
+                <div class="country-option" data-country="Côte d'Ivoire">
+                    <svg class="flag-svg" viewBox="0 0 300 200" xmlns="http://www.w3.org/2000/svg">
+                        <rect x="0" y="0" width="100" height="200" fill="#F77F00" />
+                        <rect x="100" y="0" width="100" height="200" fill="#FFFFFF" />
+                        <rect x="200" y="0" width="100" height="200" fill="#009E60" />
+                    </svg>
+                    <span>Côte d'Ivoire</span>
+                </div>
+                <div class="country-option" data-country="Congo">
+                    <svg class="flag-svg" viewBox="0 0 300 200" xmlns="http://www.w3.org/2000/svg">
+                        <polygon points="0,200 0,0 200,0" fill="#009543" />
+                        <polygon points="0,200 200,0 300,0 100,200" fill="#FBDE4A" />
+                        <polygon points="100,200 300,0 300,200" fill="#DC241F" />
+                    </svg>
+                    <span>Congo</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Choose Service -->
+        <h2 class="section-title">Choose service</h2>
+
+        <div class="service-list">
+            <!-- SARA Banking (Selected by default) -->
+            <div class="service-card selected" data-service="SARA Banking" role="button" tabindex="0">
+                <div class="service-left">
+                    <div class="service-icon">
+                        <svg viewBox="0 0 48 48" width="42" height="42" xmlns="http://www.w3.org/2000/svg">
+                            <polygon points="24,4 4,15 44,15" fill="#E30613" />
+                            <rect x="8" y="18" width="5" height="17" rx="1" fill="#E30613" />
+                            <rect x="17" y="18" width="5" height="17" rx="1" fill="#E30613" />
+                            <rect x="26" y="18" width="5" height="17" rx="1" fill="#E30613" />
+                            <rect x="35" y="18" width="5" height="17" rx="1" fill="#E30613" />
+                            <rect x="4" y="38" width="40" height="5" rx="2" fill="#E30613" />
+                        </svg>
+                    </div>
+                    <span class="service-name">SARA Banking</span>
+                </div>
+                <div class="check-badge">✓</div>
+            </div>
+
+            <!-- SARA Money -->
+            <div class="service-card" data-service="SARA Money" role="button" tabindex="0">
+                <div class="service-left">
+                    <div class="service-icon">
+                        <img src="https://thumbs.dreamstime.com/b/internet-banking-icon-isolated-white-background-internet-banking-icon-isolated-white-background-simple-vector-logo-252493964.jpg" alt="SARA Money Icon">
+                    </div>
+                    <span class="service-name">SARA Money</span>
+                </div>
+                <div class="check-badge">✓</div>
+            </div>
+        </div>
+
+        <!-- Continue Button -->
+        <button class="continue-btn" id="continueBtn">Continue</button>
+    </main>
+
+    <script>
+        const countryBox = document.getElementById('countryBox');
+        const countryDropdown = document.getElementById('countryDropdown');
+        const selectedCountryEl = document.getElementById('selectedCountry');
+        const countryFlagEl = document.getElementById('countryFlag');
+        const serviceCards = document.querySelectorAll('.service-card');
+        const continueBtn = document.getElementById('continueBtn');
+        const backBtn = document.getElementById('backBtn');
+
+        let selectedCountry = localStorage.getItem('selectedCountry') || 'Cameroon';
+        let selectedService = localStorage.getItem('selectedService') || 'SARA Banking';
+
+        if (localStorage.getItem('selectedCountry')) {
+            const option = document.querySelector(`.country-option[data-country="${selectedCountry}"]`);
+            if (option) applyCountryOption(option);
+        }
+
+        function applyCountryOption(option) {
+            selectedCountry = option.dataset.country;
+            selectedCountryEl.textContent = selectedCountry;
+            const newSvg = option.querySelector('svg');
+            if (newSvg) {
+                countryFlagEl.innerHTML = newSvg.innerHTML;
+            }
+        }
+
+        countryBox.addEventListener('click', (e) => {
+            e.stopPropagation();
+            const isOpen = countryDropdown.classList.toggle('show');
+            countryBox.classList.toggle('open', isOpen);
+            countryBox.setAttribute('aria-expanded', isOpen);
+        });
+
+        document.querySelectorAll('.country-option').forEach(option => {
+            option.addEventListener('click', () => {
+                applyCountryOption(option);
+                localStorage.setItem('selectedCountry', selectedCountry);
+                countryDropdown.classList.remove('show');
+                countryBox.classList.remove('open');
+                countryBox.setAttribute('aria-expanded', 'false');
+            });
+        });
+
+        document.addEventListener('click', () => {
+            countryDropdown.classList.remove('show');
+            countryBox.classList.remove('open');
+            countryBox.setAttribute('aria-expanded', 'false');
+        });
+
+        function setActiveService(card) {
+            serviceCards.forEach(c => c.classList.remove('selected'));
+            card.classList.add('selected');
+            selectedService = card.dataset.service;
+            localStorage.setItem('selectedService', selectedService);
+        }
+
+        serviceCards.forEach(card => {
+            if (card.dataset.service === selectedService) {
+                serviceCards.forEach(c => c.classList.remove('selected'));
+                card.classList.add('selected');
+            }
+            card.addEventListener('click', () => setActiveService(card));
+            card.addEventListener('keydown', (e) => {
+                if (e.key === 'Enter' || e.key === ' ') {
+                    e.preventDefault();
+                    setActiveService(card);
+                }
+            });
+        });
+
+        backBtn.addEventListener('click', () => {
+            history.back();
+        });
+
+        continueBtn.addEventListener('click', () => {
+            localStorage.setItem('selectedCountry', selectedCountry);
+            localStorage.setItem('selectedService', selectedService);
+            window.location.href = 'login2.html';
+        });
+    </script>
+</body>
+
+</html>
